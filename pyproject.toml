@@ -38,7 +38,7 @@ license-files = [ "LICENSE" ]
 authors = [
   { name = "Andreas Motl", email = "andreas.motl@panodata.org" },
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Plugins",
@@ -54,7 +54,6 @@ classifiers = [
   "Operating System :: Unix",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -84,7 +83,7 @@ dynamic = [
   "version",
 ]
 dependencies = [
-  "orjson>=3",
+  "meteorjson[orjson]>=3.13,<4",
   "polars>=1.15,<3",
 ]
 optional-dependencies.all = [
@@ -246,6 +245,9 @@ tasks.release = [
 tasks.test = [
   { cmd = "pytest" },
 ]
+
+[tool.uv]
+exclude-dependencies = ["orjson"]
 
 [tool.versioningit]
 # Needed until `mypy-0.990` for `ConverterDefinition` in `converter.py`.
