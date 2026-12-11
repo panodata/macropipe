@@ -3,7 +3,7 @@ import pydoc
 import typing as t
 from ast import literal_eval
 
-import orjson
+import meteorjson as orjson
 
 if t.TYPE_CHECKING:  # pragma: no cover
     PythonDataType: t.TypeAlias = type
